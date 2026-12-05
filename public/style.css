@@ -1,0 +1,588 @@
+
+/* =========================================
+   1. GLOBAL RESET & VARIABLES
+========================================= */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #eff6ff;
+
+  --success: #16a34a;
+  --danger: #dc2626;
+  --danger-dark: #b91c1c;
+  --secondary: #64748b;
+
+  --background: #f1f5f9;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+
+  --radius: 12px;
+  --shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.10);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+
+/* =========================================
+   2. HEADER
+========================================= */
+
+header {
+  background: linear-gradient(135deg, #1e40af, #2563eb, #3b82f6);
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.18);
+}
+
+header h1 {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  margin-bottom: 8px;
+}
+
+header p {
+  font-size: 16px;
+  color: #dbeafe;
+}
+
+
+/* =========================================
+   3. MAIN LAYOUT
+========================================= */
+
+main {
+  width: 92%;
+  max-width: 900px;
+  margin: 35px auto;
+}
+
+section {
+  background: var(--surface);
+  padding: 28px;
+  margin-bottom: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.25s ease;
+}
+
+section:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 22px;
+}
+
+
+/* =========================================
+   4. FORM ELEMENTS
+========================================= */
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 15px;
+
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  outline: none;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+textarea {
+  min-height: 160px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Remove default select appearance only where needed */
+select {
+  cursor: pointer;
+}
+
+
+/* =========================================
+   5. BUTTONS
+========================================= */
+
+button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.3);
+  outline-offset: 2px;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* Save button */
+#submitButton {
+  flex: 1;
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.15);
+}
+
+#submitButton:hover:not(:disabled) {
+  background: var(--primary-dark);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+
+/* Form buttons layout */
+.form-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.form-buttons button {
+  flex: 1;
+}
+
+
+/* Cancel button */
+#cancelEditBtn {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+#cancelEditBtn:hover {
+  background: #cbd5e1;
+}
+
+
+/* =========================================
+   6. VALIDATION ERROR MESSAGES
+========================================= */
+
+.error-message {
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: -9px;
+  margin-bottom: 14px;
+  min-height: 0;
+}
+
+
+/* =========================================
+   7. SEARCH & SORTING CONTROLS
+========================================= */
+
+.notes-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.notes-controls input {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.notes-controls select {
+  width: auto;
+  min-width: 190px;
+  margin-bottom: 0;
+  background-color: white;
+}
+
+
+/* Notes counter */
+#notesCount {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 12px 0 18px;
+}
+
+
+/* =========================================
+   8. NOTE CARDS
+========================================= */
+
+.note-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+
+  padding: 22px;
+  margin-bottom: 16px;
+
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.note-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.note-card h3 {
+  color: #1e40af;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.note-card p {
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   9. NOTE ACTION BUTTONS
+========================================= */
+
+.note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.edit-btn {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.edit-btn:hover {
+  background: #bfdbfe;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.delete-btn:hover {
+  background: #fecaca;
+}
+
+
+/* =========================================
+   10. PAGINATION
+========================================= */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+.pagination button {
+  min-width: 38px;
+  padding: 9px 13px;
+
+  background: white;
+  color: #475569;
+
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.pagination button:hover:not(:disabled):not(.active) {
+  background: var(--primary-light);
+  border-color: #bfdbfe;
+  color: var(--primary);
+}
+
+.pagination button.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   11. NOTIFICATIONS
+========================================= */
+
+.notification {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 1000;
+
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  width: max-content;
+  max-width: calc(100vw - 44px);
+
+  padding: 15px 20px;
+  border-radius: 10px;
+
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.18);
+  overflow-wrap: anywhere;
+}
+
+.notification.success {
+  background: #15803d;
+}
+
+.notification.error {
+  background: #dc2626;
+}
+
+
+/* Notification close button */
+#closeNotification {
+  flex-shrink: 0;
+  background: transparent;
+  color: white;
+
+  padding: 0 4px;
+  font-size: 23px;
+  line-height: 1;
+}
+
+#closeNotification:hover {
+  background: transparent;
+  opacity: 0.75;
+}
+
+
+/* Notification animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* =========================================
+   12. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  main {
+    width: 94%;
+    margin: 25px auto;
+  }
+
+  section {
+    padding: 23px;
+  }
+
+  header {
+    padding: 38px 15px;
+  }
+
+  header h1 {
+    font-size: 30px;
+  }
+}
+
+
+/* =========================================
+   13. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+  header {
+    padding: 32px 15px;
+  }
+
+  header h1 {
+    font-size: 26px;
+  }
+
+  header p {
+    font-size: 14px;
+  }
+
+  main {
+    width: 94%;
+    margin: 20px auto;
+  }
+
+  section {
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  .notes-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .notes-controls input,
+  .notes-controls select {
+    width: 100%;
+  }
+
+  .note-card {
+    padding: 17px;
+  }
+
+  .note-card h3 {
+    font-size: 17px;
+  }
+
+  .note-actions button {
+    flex: 1;
+  }
+
+  .notification {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+
+/* =========================================
+   14. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 400px) {
+  .form-buttons {
+    flex-direction: column;
+  }
+
+  .form-buttons button {
+    width: 100%;
+  }
+
+  .pagination {
+    gap: 5px;
+  }
+
+  .pagination button {
+    min-width: 32px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .note-actions {
+    flex-direction: column;
+  }
+
+  .note-actions button {
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   15. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

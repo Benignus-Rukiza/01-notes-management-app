@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes Management App</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>My Notes</h1>
+      <p>Organize your thoughts and ideas.</p>
+    </header>
+
+    <main>
+      <!-- NOTE FORM SECTION -->
+      <section id="note-form">
+        <h2>Create a Note</h2>
+
+        <form id="createNoteForm" novalidate>
+          <!-- Note title -->
+          <input
+            type="text"
+            id="title"
+            placeholder="Enter note title"
+            required
+            minlength="3"
+            maxlength="255"
+          />
+
+          <p id="titleError" class="error-message"></p>
+
+          <!-- Note content -->
+          <textarea
+            id="content"
+            placeholder="Write your note..."
+            required
+            minlength="5"
+            maxlength="10000"
+          ></textarea>
+
+          <p id="contentError" class="error-message"></p>
+
+          <p id="contentCounter">0 / 10,000 characters</p>
+
+          <!-- Form buttons -->
+          <div class="form-buttons">
+            <button type="submit" id="submitButton">Save Note</button>
+
+            <button type="button" id="cancelEditBtn">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- NOTES DISPLAY SECTION -->
+      <section id="notes-container">
+        <h2>All Notes</h2>
+
+        <!-- Search and sorting controls -->
+        <div class="notes-controls">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search your notes..."
+          />
+
+          <select id="sortSelect">
+            <option value="newest">Recently Updated</option>
+            <option value="oldest">Oldest Updated</option>
+          </select>
+        </div>
+
+        <!-- Notes counter -->
+        <p id="notesCount">0 notes found</p>
+
+        <!-- Notes will be displayed here -->
+        <div id="notesList"></div>
+
+        <!-- Pagination controls -->
+        <div id="pagination" class="pagination"></div>
+      </section>
+    </main>
+
+    <!-- NOTIFICATION -->
+    <div id="notification" class="notification">
+      <span id="notificationMessage"></span>
+
+      <button type="button" id="closeNotification">&times;</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
