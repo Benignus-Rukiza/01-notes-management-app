@@ -1,6 +1,10 @@
 # Notes Management App
 
-A full-stack web application for creating, managing, searching, sorting, and organizing personal notes.
+A full-stack Notes Management Application built using HTML, CSS, JavaScript, Node.js, Express.js, and MySQL.
+
+## Live Demo
+
+[View Live Application](https://zero1-notes-management-app.onrender.com)
 
 ## Features
 
